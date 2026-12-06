@@ -70,7 +70,7 @@ public class StudentService {
         if (studentDto.lastName() != null) {
             s.setLastName(studentDto.lastName());
         }
-        return studentMapper.toDto(studentRepository.save(s));
+        return studentMapper.toDto(s);
     }
 
     public StudentDto addStudentToGroup(long studentId, long groupId) {

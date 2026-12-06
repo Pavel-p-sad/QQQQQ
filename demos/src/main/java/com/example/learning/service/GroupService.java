@@ -29,8 +29,8 @@ public class GroupService {
     public GroupDto create(GroupDto groupDto) {
         Group group = new Group();
         group.setGroupName(groupDto.groupName());
-        Group newGroup = groupRepository.save(group);
-        return groupMapper.toDto(newGroup);
+        Group saved = groupRepository.save(group);
+        return groupMapper.toDto(saved);
     }
 
     @Transactional
@@ -47,6 +47,6 @@ public class GroupService {
         Group group = groupRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Group not found"));
         group.setGroupName(groupDto.groupName());
-        return groupMapper.toDto(groupRepository.save(group));
+        return groupMapper.toDto(group);
     }
 }

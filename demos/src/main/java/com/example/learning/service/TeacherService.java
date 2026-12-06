@@ -51,8 +51,6 @@ public class TeacherService {
         if (teacherDto.lastName() != null) {
             t.setLastName(teacherDto.lastName());
         }
-        return teacherMapper.toDto(teacherRepository.save(t));
+        return teacherMapper.toDto(t);
     }
-
-
 }

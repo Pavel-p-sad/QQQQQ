@@ -11,7 +11,9 @@ import jakarta.persistence.Table;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.HashSet;
@@ -21,9 +23,12 @@ import java.util.Set;
 @Setter
 @Table(name = "group_table")
 @Entity
+@NoArgsConstructor
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Group {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @EqualsAndHashCode.Include
     private Long id;
 
     @NotBlank(message = "Название группы не может быть пустой")
@@ -44,6 +49,4 @@ public class Group {
 
     @ManyToMany(mappedBy = "groups")
     private Set<Course> courses = new HashSet<>();
-
-    public Group() {}
 }

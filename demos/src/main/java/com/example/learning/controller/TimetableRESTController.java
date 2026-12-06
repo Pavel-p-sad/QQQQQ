@@ -28,23 +28,23 @@ public class TimetableRESTController {
         return ResponseEntity.ok(timetableService.findById(id));
     }
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<Page<TimetableDto>> findAll(Pageable pageable) {
         return ResponseEntity.ok(timetableService.findAll(pageable));
     }
 
-    @PostMapping
+    @PostMapping("/create")
     public ResponseEntity<TimetableDto> create(@RequestBody TimetableDto timetableDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(timetableService.create(timetableDto));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
         timetableService.delete(id);
         return ResponseEntity.ok("Timetable has been deleted");
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<TimetableDto> update(@PathVariable Long id, @Valid @RequestBody TimetableDto timetableDto) {
         return ResponseEntity.status(HttpStatus.OK).body(timetableService.update(id, timetableDto));
     }

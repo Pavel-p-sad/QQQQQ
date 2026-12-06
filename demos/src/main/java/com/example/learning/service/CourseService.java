@@ -20,7 +20,7 @@ public class CourseService {
     private final CourseRepository courseRepository;
     private final CourseMapper courseMapper;
     private final TeacherRepository teacherRepository;
-    GroupRepository groupRepository;
+    private final GroupRepository groupRepository;
 
     public CourseDto findById(Long id) {
         return courseMapper.toDto(courseRepository.findById(id)
@@ -37,17 +37,15 @@ public class CourseService {
                 .orElseThrow(() -> new NotFoundException("Teacher not found"));
         Course course = new Course(courseDto.name(),
                 courseDto.descriptions(), t);
-        Course s = courseRepository.save(course);
-        return courseMapper.toDto(s);
+        Course saved = courseRepository.save(course);
+        return courseMapper.toDto(saved);
     }
 
     @Transactional
     public void delete(Long id) {
-        if(courseRepository.existsById(id)) {
-            courseRepository.deleteById(id);
-        } else {
-            throw new NotFoundException("Course not found");
-        }
+        Course course = courseRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Course not found"));
+        courseRepository.delete(course);
     }
 
     @Transactional
@@ -65,7 +63,7 @@ public class CourseService {
         if (courseDto.name() != null) {
             c.setName(courseDto.name());
         }
-        return courseMapper.toDto(courseRepository.save(c));
+        return courseMapper.toDto(c);
     }
 
     @Transactional
@@ -76,8 +74,7 @@ public class CourseService {
                 .orElseThrow(() -> new NotFoundException("Course not found"));
         course.getGroups().add(group);
         group.getCourses().add(course);
-        Course c = courseRepository.save(course);
-        return courseMapper.toDto(c);
+        return courseMapper.toDto(course);
     }
 
     @Transactional
@@ -88,8 +85,6 @@ public class CourseService {
                 .orElseThrow(() -> new NotFoundException("Course not found"));
         course.getGroups().remove(group);
         group.getCourses().remove(course);
-        Course c = courseRepository.save(course);
-        return courseMapper.toDto(c);
+        return courseMapper.toDto(course);
     }
-
 }

@@ -98,7 +98,7 @@ public class TimetableService {
         if (timetableDto.endTime() != null) {
             t.setEndTime(timetableDto.endTime());
         }
-        return timetableMapper.toDto(timetableRepository.save(t));
+        return timetableMapper.toDto(t);
     }
 
     @Transactional
@@ -107,8 +107,7 @@ public class TimetableService {
                 .orElseThrow(() -> new NotFoundException("Timetable not found"));
         t.setStartTime(null);
         t.setEndTime(null);
-        Timetable saved = timetableRepository.save(t);
-        return timetableMapper.toDto(saved);
+        return timetableMapper.toDto(t);
     }
 
     @Transactional

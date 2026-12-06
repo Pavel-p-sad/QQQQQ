@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class TeacherRESTController {
     private final TeacherService teacherService;
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<Page<TeacherDto>> findAll(Pageable pageable) {
         return ResponseEntity.ok(teacherService.findAll(pageable));
     }
@@ -32,18 +32,18 @@ public class TeacherRESTController {
         return ResponseEntity.ok(teacherService.findById(id));
     }
 
-    @PostMapping
+    @PostMapping("/create")
     public ResponseEntity<TeacherDto> create(@RequestBody TeacherDto teacherDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(teacherService.create(teacherDto));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
         teacherService.delete(id);
         return ResponseEntity.ok("Teacher has been deleted");
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<TeacherDto> update(@PathVariable Long id, @Valid @RequestBody TeacherDto teacherDto) {
         return ResponseEntity.status(HttpStatus.OK).body(teacherService.update(id, teacherDto));
     }
