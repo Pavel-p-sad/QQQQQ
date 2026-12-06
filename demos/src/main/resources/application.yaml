@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: learning-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: mysecretpassword
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+app:
+  cleaning:
+    cron: "0 0 3 1 1 *"
