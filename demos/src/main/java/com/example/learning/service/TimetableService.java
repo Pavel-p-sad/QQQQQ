@@ -66,11 +66,9 @@ public class TimetableService {
 
     @Transactional
     public void delete(Long id) {
-        if(timetableRepository.existsById(id)) {
-            timetableRepository.deleteById(id);
-        } else {
-            throw new NotFoundException("Timetable not found");
-        }
+        Timetable tt = timetableRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Timetable not found"));
+        timetableRepository.delete(tt);
     }
 
     @Transactional

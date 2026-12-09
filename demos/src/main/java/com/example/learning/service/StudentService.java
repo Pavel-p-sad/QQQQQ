@@ -53,12 +53,10 @@ public class StudentService {
 
     @Transactional
     public void delete(long id) {
-        if  (studentRepository.existsById(id)) {
-            studentRepository.deleteById(id);
-        } else {
-            throw new NotFoundException("Student not found");
+        Student s = studentRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Student not found"));
+        studentRepository.delete(s);
         }
-    }
 
     @Transactional
     public StudentDto update(Long id, StudentDto studentDto) {

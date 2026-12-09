@@ -34,11 +34,9 @@ public class TeacherService {
 
     @Transactional
     public void delete(Long id) {
-        if (teacherRepository.existsById(id)) {
-            teacherRepository.deleteById(id);
-        } else {
-            throw new NotFoundException("Teacher not found");
-        }
+        Teacher t = teacherRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Teacher not found"));
+        teacherRepository.delete(t);
     }
 
     @Transactional

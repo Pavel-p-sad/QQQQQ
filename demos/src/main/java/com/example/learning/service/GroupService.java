@@ -35,11 +35,9 @@ public class GroupService {
 
     @Transactional
     public void delete(Long id) {
-        if (groupRepository.existsById(id)) {
-            groupRepository.deleteById(id);
-        } else {
-            throw new NotFoundException("Group not found");
-        }
+        Group g = groupRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Group not found"));
+        groupRepository.delete(g);
     }
 
     @Transactional
