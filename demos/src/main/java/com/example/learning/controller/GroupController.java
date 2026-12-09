@@ -19,10 +19,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RestController
 @RequestMapping("/api/v1/groups")
 @RequiredArgsConstructor
-public class GroupRESTController {
+public class GroupController {
     private final GroupService groupService;
 
-    @GetMapping("/all")
+    @GetMapping("/")
     public ResponseEntity<Page<GroupDto>> findAll(Pageable pageable) {
         return ResponseEntity.ok(groupService.findAll(pageable));
     }
@@ -32,18 +32,18 @@ public class GroupRESTController {
         return ResponseEntity.ok(groupService.findById(id));
     }
 
-    @PostMapping("/create")
+    @PostMapping("/")
     public ResponseEntity<GroupDto> create(@RequestBody GroupDto groupDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(groupService.create(groupDto));
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
         groupService.delete(id);
         return ResponseEntity.ok("Group has been deleted");
     }
 
-    @PutMapping("/update/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<GroupDto> update(@PathVariable Long id, @Valid @RequestBody GroupDto groupDto) {
         return ResponseEntity.status(HttpStatus.OK).body(groupService.update(id, groupDto));
     }

@@ -20,7 +20,7 @@ import java.util.Set;
 @RestController
 @RequestMapping("/api/v1/timetables")
 @RequiredArgsConstructor
-public class TimetableRESTController {
+public class TimetableController {
     private final TimetableService timetableService;
 
     @GetMapping("/{id}")
@@ -28,23 +28,23 @@ public class TimetableRESTController {
         return ResponseEntity.ok(timetableService.findById(id));
     }
 
-    @GetMapping("/all")
+    @GetMapping("/")
     public ResponseEntity<Page<TimetableDto>> findAll(Pageable pageable) {
         return ResponseEntity.ok(timetableService.findAll(pageable));
     }
 
-    @PostMapping("/create")
+    @PostMapping("/")
     public ResponseEntity<TimetableDto> create(@RequestBody TimetableDto timetableDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(timetableService.create(timetableDto));
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
         timetableService.delete(id);
         return ResponseEntity.ok("Timetable has been deleted");
     }
 
-    @PutMapping("/update/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<TimetableDto> update(@PathVariable Long id, @Valid @RequestBody TimetableDto timetableDto) {
         return ResponseEntity.status(HttpStatus.OK).body(timetableService.update(id, timetableDto));
     }

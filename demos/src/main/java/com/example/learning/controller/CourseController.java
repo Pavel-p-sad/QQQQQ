@@ -19,10 +19,10 @@ import org.springframework.web.bind.annotation.PutMapping;
 @RestController
 @RequestMapping("/api/v1/courses")
 @RequiredArgsConstructor
-public class CourseRESTController {
+public class CourseController {
     private final CourseService courseService;
 
-    @GetMapping("/all")
+    @GetMapping("/")
     public ResponseEntity<Page<CourseDto>> findAll(Pageable pageable) {
         return ResponseEntity.ok(courseService.findAll(pageable));
     }
@@ -32,18 +32,18 @@ public class CourseRESTController {
         return ResponseEntity.ok(courseService.findById(id));
     }
 
-    @PostMapping("/create")
+    @PostMapping("/")
     public ResponseEntity<CourseDto> create(@Valid @RequestBody CourseDto courseDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(courseService.create(courseDto));
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
         courseService.delete(id);
         return ResponseEntity.ok("Course has been deleted");
     }
 
-    @PutMapping("/update/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<CourseDto> update( @PathVariable Long id, @Valid @RequestBody CourseDto courseDto) {
         return ResponseEntity.status(HttpStatus.OK).body(courseService.update(id, courseDto));
     }

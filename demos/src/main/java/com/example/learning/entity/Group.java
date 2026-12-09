@@ -21,7 +21,7 @@ import java.util.Set;
 
 @Getter
 @Setter
-@Table(name = "group_table")
+@Table(name = "groups")
 @Entity
 @NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)

@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 6-create-timetables
+      author: Pavel
+      changes:
+        - createTable:
+            tableName: timetables
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: group_id
+                  type: bigint
+              - column:
+                  name: teacher_id
+                  type: bigint
+              - column:
+                  name: course_id
+                  type: bigint
+              - column:
+                  name: start_time
+                  type: timestamp
+              - column:
+                  name: end_time
+                  type: timestamp
+        - addForeignKeyConstraint:
+            baseTableName: timetables
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: timetables_group
+        - addForeignKeyConstraint:
+            baseTableName: timetables
+            baseColumnNames: teacher_id
+            referencedTableName: teachers
+            referencedColumnNames: id
+            constraintName: timetables_teacher
+        - addForeignKeyConstraint:
+            baseTableName: timetables
+            baseColumnNames: course_id
+            referencedTableName: courses
+            referencedColumnNames: id
+            constraintName: timetables_course
