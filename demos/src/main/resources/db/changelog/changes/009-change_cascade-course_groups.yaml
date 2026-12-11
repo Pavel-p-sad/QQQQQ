@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 9-change_cascade-course_groups
+      author: Pavel
+      changes:
+        - dropForeignKeyConstraint:
+            baseTableName: course_groups
+            constraintName: course_groups_course
+        - addForeignKeyConstraint:
+            baseTableName: course_groups
+            baseColumnNames: course_id
+            referencedTableName: courses
+            referencedColumnNames: id
+            constraintName: course_groups_course
+            onDelete: CASCADE
+        - dropForeignKeyConstraint:
+            baseTableName: course_groups
+            constraintName: course_groups_group
+        - addForeignKeyConstraint:
+            baseTableName: course_groups
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: course_groups_group
+            onDelete: CASCADE
