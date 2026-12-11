@@ -8,7 +8,7 @@ import com.example.learning.mappers.CourseMapper;
 import com.example.learning.repository.CourseRepository;
 import com.example.learning.repository.GroupRepository;
 import com.example.learning.repository.TeacherRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,6 +22,7 @@ public class CourseService {
     private final TeacherRepository teacherRepository;
     private final GroupRepository groupRepository;
 
+    @Transactional(readOnly = true)
     public CourseDto findById(Long id) {
         return courseMapper.toDto(courseRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Course not found")));

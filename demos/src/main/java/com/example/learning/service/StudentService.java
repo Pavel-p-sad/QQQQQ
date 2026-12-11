@@ -6,12 +6,11 @@ import com.example.learning.exception.NotFoundException;
 import com.example.learning.mappers.StudentMapper;
 import com.example.learning.repository.GroupRepository;
 import com.example.learning.repository.StudentRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
+import org.springframework.transaction.annotation.Transactional;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -22,6 +21,7 @@ public class StudentService {
     private final StudentMapper studentMapper;
     private final GroupRepository groupRepository;
 
+    @Transactional(readOnly = true)
     public StudentDto findById(long id) {
         return studentMapper.toDto(studentRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Student not found")));

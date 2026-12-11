@@ -10,12 +10,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+
 @Service
 @RequiredArgsConstructor
 public class TeacherService {
     private final TeacherRepository teacherRepository;
     private final TeacherMapper teacherMapper;
 
+    @Transactional(readOnly = true)
     public TeacherDto findById(Long id) {
         return teacherMapper.toDto(teacherRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Teacher not found")));

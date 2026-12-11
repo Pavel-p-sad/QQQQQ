@@ -4,7 +4,7 @@ import com.example.learning.entity.Group;
 import com.example.learning.exception.NotFoundException;
 import com.example.learning.mappers.GroupMapper;
 import com.example.learning.repository.GroupRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,6 +16,7 @@ public class GroupService {
     private final GroupRepository groupRepository;
     private final GroupMapper groupMapper;
 
+    @Transactional(readOnly = true)
     public GroupDto findById(Long id) {
         return groupMapper.toDto(groupRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Group not found")));
