@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 7-create-course_groups
+      author: Pavel
+      changes:
+        - createTable:
+            tableName: course_groups
+            columns:
+              - column:
+                  name: course_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: group_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: course_groups
+            columnNames: course_id, group_id
+        - addForeignKeyConstraint:
+            baseTableName: course_groups
+            baseColumnNames: course_id
+            referencedTableName: courses
+            referencedColumnNames: id
+            constraintName: course_groups_course
+        - addForeignKeyConstraint:
+            baseTableName: course_groups
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: course_groups_group

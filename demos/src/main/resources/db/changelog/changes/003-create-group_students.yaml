@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3-create-group_students
+      author: Pavel
+      changes:
+        - createTable:
+            tableName: group_students
+            columns:
+              - column:
+                  name: group_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: student_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: group_students
+            columnNames: group_id, student_id
+        - addForeignKeyConstraint:
+            baseTableName: group_students
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: group_students_group
+        - addForeignKeyConstraint:
+            baseTableName: group_students
+            baseColumnNames: student_id
+            referencedTableName: students
+            referencedColumnNames: id
+            constraintName: group_students_student

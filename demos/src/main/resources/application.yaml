@@ -9,9 +9,12 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     show-sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
 
 app:
   cleaning:
-    cron: "0 0 3 1 1 *"
+    cron: "0 0 1 1 1 *"
